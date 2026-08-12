@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fire Combat — Proteção e combate a incêndio em Belo Horizonte</title>
+<meta name="description" content="Desde 2003, a Fire Combat projeta, instala e mantém sistemas de detecção, alarme e supressão de incêndio. Recarga de extintores, ensaio hidrostático e manutenção em Belo Horizonte e região.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#0E1113">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --preto:#0E1113;
+  --carvao:#171B1E;
+  --grafite:#242A2E;
+  --grafite-claro:#333B41;
+  --brasa:#C93A20;
+  --brasa-viva:#E8563A;
+  --brasa-luz:#F4826B;
+  --cinza:#8B939A;
+  --cinza-claro:#C8CED2;
+  --papel:#F2F3F3;
+  --papel-borda:#DFE2E4;
+  --branco:#FFFFFF;
+  --texto:#181C1F;
+  --texto-suave:#545C63;
+  --display:"Barlow Condensed",Impact,sans-serif;
+  --corpo:"Inter",system-ui,-apple-system,sans-serif;
+  --largura:1160px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--corpo);color:var(--texto);background:var(--branco);line-height:1.68;font-size:16px;letter-spacing:-.006em;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img{max-width:100%;display:block}
+a{color:inherit}
+p{text-wrap:pretty;overflow-wrap:break-word}
+h2,h3{text-wrap:balance}
+:focus-visible{outline:3px solid var(--brasa-viva);outline-offset:3px}
+
+.env{width:100%;max-width:var(--largura);margin:0 auto;padding:0 24px}
+
+.rotulo{font-size:12.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--brasa);display:flex;align-items:center;gap:11px}
+.rotulo::before{content:"";width:22px;height:2px;background:currentColor;flex:none}
+.bloco-escuro .rotulo,.hero .rotulo{color:var(--brasa-luz)}
+.rotulo-solto::before{display:none}
+
+h2.titulo{font-family:var(--display);font-weight:600;font-size:clamp(29px,3.7vw,40px);line-height:1.08;text-transform:uppercase;letter-spacing:.012em;margin:12px 0 0;max-width:900px}
+.intro{max-width:58ch;margin-top:14px;color:var(--texto-suave);font-size:16.5px}
+
+/* ---------- animacao de entrada ---------- */
+.revelar{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1)}
+.revelar.visivel{opacity:1;transform:none}
+.risco{position:relative}
+.risco::after{content:"";position:absolute;left:0;bottom:-18px;height:2px;width:0;background:var(--brasa);transition:width .9s cubic-bezier(.22,.61,.36,1) .15s}
+.risco.visivel::after{width:74px}
+
+/* ---------- topo ---------- */
+.topo{position:sticky;top:0;z-index:60;background:rgba(14,17,19,.94);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.09);transition:box-shadow .3s,background .3s}
+.topo.rolado{background:rgba(14,17,19,.99);box-shadow:0 1px 22px rgba(0,0,0,.5)}
+.topo-int{display:flex;align-items:center;gap:24px;height:74px}
+.marca img{height:36px;width:auto}
+.logo-claro{display:none}
+.menu{margin-left:auto;display:flex;gap:26px}
+.menu a{font-size:14.5px;color:var(--cinza-claro);text-decoration:none;padding:6px 0;position:relative;transition:color .2s}
+.menu a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--brasa-viva);transform:scaleX(0);transform-origin:left;transition:transform .28s cubic-bezier(.22,.61,.36,1)}
+.menu a:hover{color:var(--branco)}
+.menu a:hover::after{transform:scaleX(1)}
+.zap{display:inline-flex;align-items:center;gap:8px;background:var(--brasa);color:var(--branco);text-decoration:none;font-weight:600;font-size:14.5px;padding:11px 20px;border-radius:2px;transition:background .2s,transform .2s;white-space:nowrap}
+.zap:hover{background:var(--brasa-viva);transform:translateY(-1px)}
+.abrir-menu{display:none;margin-left:auto;background:none;border:1px solid rgba(255,255,255,.26);color:#fff;font-size:13.5px;padding:9px 14px;border-radius:2px;cursor:pointer;font-family:var(--corpo)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;background:var(--preto);color:var(--branco);overflow:hidden;padding:100px 0 0}
+.malha{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:58px 58px;mask-image:radial-gradient(ellipse 72% 82% at 72% 8%,#000 18%,transparent 76%);animation:respirar 14s ease-in-out infinite}
+@keyframes respirar{0%,100%{opacity:.75}50%{opacity:1}}
+.brilho{position:absolute;top:-180px;right:-140px;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,rgba(201,58,32,.2) 0%,transparent 66%);animation:pulsar 9s ease-in-out infinite}
+@keyframes pulsar{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.1);opacity:1}}
+.hero .env{position:relative}
+.hero h1{font-family:var(--display);font-weight:700;font-size:clamp(40px,6.2vw,70px);line-height:1.02;text-transform:uppercase;letter-spacing:.008em;max-width:15ch;text-wrap:initial}
+.hero h1 em{display:block}
+.hero h1 em{font-style:normal;color:var(--brasa-viva);max-width:18ch}
+.hero p.chamada{margin-top:22px;max-width:52ch;font-size:clamp(16.5px,1.6vw,18.5px);color:var(--cinza-claro)}
+.acoes{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.botao{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:15px 28px;border-radius:2px;text-decoration:none;font-weight:600;font-size:15px;border:1px solid transparent;cursor:pointer;font-family:var(--corpo);transition:background .2s,color .2s,border-color .2s,transform .2s}
+.botao-cheio{background:var(--brasa);color:#fff}
+.botao-cheio:hover{background:var(--brasa-viva);transform:translateY(-2px)}
+.botao-vazio{border-color:rgba(255,255,255,.3);color:#fff;background:none}
+.botao-vazio:hover{border-color:var(--brasa-luz);color:var(--brasa-luz);transform:translateY(-2px)}
+
+.ficha{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.11);margin-top:72px;border-top:1px solid rgba(255,255,255,.11)}
+.ficha div{background:var(--preto);padding:22px 20px 30px;transition:background .3s}
+.ficha div:hover{background:var(--carvao)}
+.ficha dt{font-size:11.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--cinza);margin-bottom:7px}
+.ficha dd{font-family:var(--display);font-weight:600;font-size:23px;line-height:1.15;text-transform:uppercase;letter-spacing:.012em}
+.ficha dd span{color:var(--brasa-viva)}
+
+/* ---------- blocos ---------- */
+.bloco{padding:92px 0}
+.bloco-claro{background:var(--papel)}
+.bloco-escuro{background:var(--preto);color:var(--branco)}
+.bloco-escuro .intro{color:var(--cinza-claro)}
+
+.grade-servicos{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--papel-borda);margin-top:48px;border:1px solid var(--papel-borda)}
+.servico{background:var(--branco);padding:32px 28px 36px;position:relative;transition:background .25s,transform .25s}
+.servico::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--brasa);transform:scaleY(0);transform-origin:top;transition:transform .35s cubic-bezier(.22,.61,.36,1)}
+.servico:hover{background:var(--papel)}
+.servico:hover::before{transform:scaleY(1)}
+.servico .cod{font-size:12px;font-weight:600;color:var(--brasa);letter-spacing:.13em;text-transform:uppercase}
+.servico h3{font-family:var(--display);font-weight:600;font-size:22px;line-height:1.16;text-transform:uppercase;letter-spacing:.012em;margin:13px 0 9px}
+.servico p{font-size:15.5px;color:var(--texto-suave)}
+
+/* ---------- quadro de agentes ---------- */
+.quadro{margin-top:48px;border:1px solid var(--grafite);overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:640px}
+thead th{font-size:11.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--cinza);text-align:left;padding:15px 20px;border-bottom:1px solid var(--grafite);background:var(--carvao)}
+tbody td{padding:16px 20px;border-bottom:1px solid rgba(255,255,255,.08);font-size:15px;vertical-align:middle;transition:background .2s}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:rgba(255,255,255,.045)}
+td.codigo{font-weight:600;font-size:15px;color:var(--branco);white-space:nowrap;letter-spacing:-.01em}
+td.uso{color:var(--cinza-claro);font-size:14.5px}
+.classes{display:flex;gap:6px}
+.classe{width:26px;height:26px;display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:15px;border:1px solid var(--grafite-claro);color:var(--cinza);border-radius:2px}
+.classe.on{background:var(--brasa);border-color:var(--brasa);color:#fff}
+.legenda{display:flex;flex-wrap:wrap;gap:24px;margin-top:20px;font-size:13px;color:var(--cinza);letter-spacing:.02em}
+
+/* ---------- produtos ---------- */
+.listas{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:48px}
+.listas h3{font-family:var(--display);font-weight:600;font-size:21px;text-transform:uppercase;letter-spacing:.012em;padding-bottom:11px;border-bottom:2px solid var(--brasa);margin-bottom:14px}
+.listas ul{list-style:none}
+.listas li{padding:9px 0;border-bottom:1px solid var(--papel-borda);font-size:15.5px;color:var(--texto-suave)}
+
+/* ---------- marcas ---------- */
+.marcas{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.marcas span{font-size:14.5px;font-weight:500;padding:11px 20px;border:1px solid var(--papel-borda);background:var(--branco);border-radius:2px;transition:border-color .25s,transform .25s}
+.marcas span:hover{border-color:var(--brasa);transform:translateY(-2px)}
+.destaque-marca{margin-top:32px;padding:26px 30px;background:var(--branco);border-left:3px solid var(--brasa);max-width:68ch;font-size:15.5px}
+.destaque-marca strong{font-weight:600}
+
+/* ---------- credenciais ---------- */
+.credenciais{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--grafite);margin-top:48px;border:1px solid var(--grafite)}
+.credenciais article{background:var(--preto);padding:30px 26px 34px;transition:background .25s}
+.credenciais article:hover{background:var(--carvao)}
+.credenciais h3{font-family:var(--display);font-weight:600;font-size:21px;line-height:1.16;text-transform:uppercase;letter-spacing:.012em;margin-bottom:10px}
+.credenciais p{font-size:15px;color:var(--cinza-claro)}
+
+/* ---------- sobre ---------- */
+.sobre{display:grid;grid-template-columns:1fr 1fr;gap:68px;align-items:center}
+.lema{font-family:var(--display);font-weight:600;font-size:clamp(25px,3vw,34px);line-height:1.18;text-transform:uppercase;letter-spacing:.012em;margin-top:16px;text-wrap:balance}
+.lema span{color:var(--brasa)}
+.sobre-texto p+p{margin-top:16px}
+.sobre-texto p{color:var(--texto-suave);font-size:16.5px}
+
+/* ---------- contato ---------- */
+.contato{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-top:48px}
+.campo{margin-bottom:18px}
+.campo label{display:block;font-size:11.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--cinza);margin-bottom:7px}
+.campo input,.campo textarea,.campo select{width:100%;padding:14px 16px;background:var(--carvao);border:1px solid var(--grafite);color:#fff;font-family:var(--corpo);font-size:15.5px;border-radius:2px;transition:border-color .2s}
+.campo input:focus,.campo textarea:focus,.campo select:focus{border-color:var(--brasa-viva)}
+.campo textarea{min-height:112px;resize:vertical}
+.campo input::placeholder,.campo textarea::placeholder{color:#6C747A}
+.dados dt{font-size:11.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--cinza);margin-bottom:6px}
+.dados dd{margin-bottom:24px;font-size:17px}
+.dados dd a{text-decoration:none;border-bottom:1px solid rgba(244,130,107,.45);transition:color .2s}
+.dados dd a:hover{color:var(--brasa-luz)}
+
+/* ---------- rodape ---------- */
+.rodape{background:#080A0B;color:var(--cinza);padding:48px 0 32px;font-size:14.5px}
+.rodape-int{display:flex;flex-wrap:wrap;gap:26px;align-items:center;justify-content:space-between}
+.rodape img{height:48px;width:auto}
+.rodape a{color:var(--cinza-claro)}
+
+@media (max-width:960px){
+  .grade-servicos{grid-template-columns:repeat(2,1fr)}
+  .credenciais{grid-template-columns:1fr}
+  .listas{grid-template-columns:repeat(2,1fr);gap:32px}
+  .sobre,.contato{grid-template-columns:1fr;gap:40px}
+  .ficha{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:680px){
+  .bloco{padding:62px 0}
+  .hero{padding-top:60px}
+  .menu{display:none;position:absolute;top:74px;left:0;right:0;background:var(--preto);flex-direction:column;gap:0;padding:8px 24px 20px;border-bottom:1px solid rgba(255,255,255,.11)}
+  .menu.aberto{display:flex}
+  .menu a{padding:13px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+  .topo .zap{display:none}
+  .abrir-menu{display:block}
+  .grade-servicos,.listas{grid-template-columns:1fr}
+  .ficha{grid-template-columns:1fr}
+  .acoes .botao{flex:1 1 100%}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .revelar{opacity:1!important;transform:none!important}
+  .risco::after{width:74px!important}
+}
+
+/* ---------- impressao e PDF ---------- */
+@media print{
+  @page{margin:14mm 12mm}
+  html,body{background:#fff!important;color:#000!important;font-size:10.5pt;line-height:1.5}
+  .topo,.abrir-menu,.menu,.zap,.acoes,.malha,.brilho,form,.legenda{display:none!important}
+  .revelar{opacity:1!important;transform:none!important}
+  .risco::after{display:none}
+  .hero,.bloco,.bloco-escuro,.bloco-claro,.rodape,.ficha div,.servico,.credenciais article,.destaque-marca,.marcas span,thead th,.campo input{background:#fff!important;color:#000!important}
+  .hero{padding:0 0 8mm;border-bottom:1.5pt solid #000}
+  .bloco{padding:7mm 0;break-inside:auto}
+  .bloco+.bloco{border-top:.5pt solid #bbb}
+  .env{max-width:none;padding:0}
+  .logo-escuro{display:none!important}
+  .logo-claro{display:block!important}
+  .marca img,.rodape img{height:14mm!important}
+  h1,h2,h3,.lema,.ficha dd{color:#000!important;break-after:avoid;page-break-after:avoid}
+  .hero h1{font-size:26pt;line-height:1.05;max-width:none;margin-bottom:3mm}
+  .hero h1 em,.lema span,.ficha dd span{color:#000!important}
+  h2.titulo{font-size:16pt;margin-bottom:2mm}
+  .servico h3,.credenciais h3,.listas h3{font-size:12pt}
+  .rotulo{color:#000!important;font-size:8pt;letter-spacing:.12em}
+  .rotulo::before{background:#000!important}
+  .intro,.chamada,p,li,td{color:#111!important;orphans:3;widows:3}
+  .grade-servicos,.credenciais{display:block;border:none}
+  .servico,.credenciais article{border:.5pt solid #ccc;padding:4mm 5mm;margin-bottom:3mm;break-inside:avoid;page-break-inside:avoid}
+  .listas{display:block}
+  .listas>div{margin-bottom:5mm;break-inside:avoid;page-break-inside:avoid}
+  .listas h3{border-bottom:1pt solid #000}
+  .listas li{border-bottom:.5pt solid #ddd}
+  .quadro{border:.5pt solid #999;overflow:visible}
+  table{min-width:0;break-inside:auto}
+  thead{display:table-header-group}
+  tr{break-inside:avoid;page-break-inside:avoid}
+  tbody td{border-bottom:.5pt solid #ddd;color:#000!important;padding:2.5mm 3mm}
+  td.codigo,td.uso{color:#000!important}
+  .classe{border-color:#999!important;color:#999!important}
+  .classe.on{background:#000!important;border-color:#000!important;color:#fff!important}
+  .sobre,.contato{display:block}
+  .sobre>div+div,.contato>*+*{margin-top:5mm}
+  .dados dt,.campo label{color:#444!important}
+  .dados dd a{border:none}
+  .destaque-marca{border-left:2pt solid #000;break-inside:avoid;page-break-inside:avoid}
+  .ficha{display:flex;gap:6mm;border:none;background:none;margin-top:5mm;break-inside:avoid}
+  .ficha div{padding:0;border-left:1.5pt solid #000;padding-left:3mm}
+  .ficha dd{font-size:11pt}
+  .rodape{border-top:1pt solid #000;padding:5mm 0 0;color:#000!important;break-inside:avoid}
+  a{text-decoration:none;color:#000!important}
+}
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="env topo-int">
+    <a class="marca" href="#inicio" aria-label="Fire Combat, página inicial">
+      <img class="logo-escuro" src="logo.png" alt="Fire Combat">
+      <img class="logo-claro" src="logo-escuro.png" alt="Fire Combat">
+    </a>
+    <button class="abrir-menu" aria-expanded="false" aria-controls="menu-principal">Menu</button>
+    <nav class="menu" id="menu-principal">
+      <a href="#servicos">Serviços</a>
+      <a href="#agentes">Agentes</a>
+      <a href="#produtos">Produtos</a>
+      <a href="#credenciais">Credenciais</a>
+      <a href="#empresa">A empresa</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <a class="zap" href="https://wa.me/5531999411577" target="_blank" rel="noopener">Falar no WhatsApp</a>
+  </div>
+</header>
+
+<main id="inicio">
+
+<section class="hero">
+  <div class="malha" aria-hidden="true"></div>
+  <div class="brilho" aria-hidden="true"></div>
+  <div class="env">
+    <p class="rotulo rotulo-solto revelar">Desde 2003</p>
+    <h1 class="revelar">Proteção contra incêndio <em>projetada, instalada e mantida</em></h1>
+    <p class="chamada revelar">Sistemas de detecção, alarme e supressão para indústria, comércio e edificações. Da especificação do projeto à manutenção que mantém tudo funcionando no dia em que precisar.</p>
+    <div class="acoes revelar">
+      <a class="botao botao-cheio" href="#contato">Solicitar cotação</a>
+      <a class="botao botao-vazio" href="#servicos">Ver serviços</a>
+    </div>
+    <dl class="ficha">
+      <div class="revelar"><dt>Em atividade desde</dt><dd><span>2003</span></dd></div>
+      <div class="revelar"><dt>Base de operação</dt><dd>Belo Horizonte</dd></div>
+      <div class="revelar"><dt>Distribuidor autorizado</dt><dd>Protectowire</dd></div>
+      <div class="revelar"><dt>Escopo</dt><dd>Projeto a manutenção</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="bloco" id="servicos">
+  <div class="env">
+    <p class="rotulo revelar">O que fazemos</p>
+    <h2 class="titulo revelar risco">Serviços</h2>
+    <p class="intro revelar" style="margin-top:34px">Atuamos no ciclo completo do sistema de proteção contra incêndio. Cada serviço pode ser contratado isoladamente ou dentro de um contrato de manutenção contínua.</p>
+
+    <div class="grade-servicos">
+      <article class="servico revelar">
+        <p class="cod">01 — Detecção</p>
+        <h3>Detecção e alarme</h3>
+        <p>Projeto e instalação de centrais, detectores pontuais, cabos sensores lineares e sistemas de aspiração para ambientes críticos.</p>
+      </article>
+      <article class="servico revelar">
+        <p class="cod">02 — Supressão</p>
+        <h3>Sistemas fixos</h3>
+        <p>Agentes limpos, gases inertes, CO₂, sprinklers, water spray e water mist dimensionados conforme o risco de cada ambiente.</p>
+      </article>
+      <article class="servico revelar">
+        <p class="cod">03 — Manutenção</p>
+        <h3>Inspeção e manutenção</h3>
+        <p>Rotinas periódicas em sistemas fixos, hidrantes, extintores e sinalização, com registro técnico de cada intervenção.</p>
+      </article>
+      <article class="servico revelar">
+        <p class="cod">04 — Recarga</p>
+        <h3>Recarga de extintores</h3>
+        <p>Recarga com pós especiais, CO₂, água, espuma e agentes limpos, com controle de validade e substituição programada.</p>
+      </article>
+      <article class="servico revelar">
+        <p class="cod">05 — Ensaio</p>
+        <h3>Ensaio hidrostático</h3>
+        <p>Teste de cilindros, extintores e mangueiras, verificando a integridade sob pressão antes que ela seja exigida de verdade.</p>
+      </article>
+      <article class="servico revelar">
+        <p class="cod">06 — Gestão</p>
+        <h3>Gestão do parque</h3>
+        <p>Controle dos equipamentos instalados com calendário de vencimentos, para que nenhuma recarga, inspeção ou teste passe da data.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="bloco bloco-escuro" id="agentes">
+  <div class="env">
+    <p class="rotulo revelar">Quadro técnico</p>
+    <h2 class="titulo revelar risco">Agentes extintores por classe de fogo</h2>
+    <p class="intro revelar" style="margin-top:34px">O agente certo depende do que está em risco. Este quadro resume o que trabalhamos e onde cada um se aplica.</p>
+
+    <div class="quadro revelar">
+      <table>
+        <thead>
+          <tr><th scope="col">Agente</th><th scope="col">Classes</th><th scope="col">Aplicação típica</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="codigo">Pó BC 95</td>
+            <td><div class="classes"><span class="classe">A</span><span class="classe on">B</span><span class="classe on">C</span></div></td>
+            <td class="uso">Líquidos inflamáveis e equipamentos energizados</td>
+          </tr>
+          <tr>
+            <td class="codigo">Pó ABC 55 / 90 / 94</td>
+            <td><div class="classes"><span class="classe on">A</span><span class="classe on">B</span><span class="classe on">C</span></div></td>
+            <td class="uso">Uso geral em áreas mistas, comércio e indústria</td>
+          </tr>
+          <tr>
+            <td class="codigo">CO₂</td>
+            <td><div class="classes"><span class="classe">A</span><span class="classe on">B</span><span class="classe on">C</span></div></td>
+            <td class="uso">Painéis elétricos e equipamentos sem resíduo tolerável</td>
+          </tr>
+          <tr>
+            <td class="codigo">Água</td>
+            <td><div class="classes"><span class="classe on">A</span><span class="classe">B</span><span class="classe">C</span></div></td>
+            <td class="uso">Materiais sólidos combustíveis</td>
+          </tr>
+          <tr>
+            <td class="codigo">Espuma / LGE / LVS</td>
+            <td><div class="classes"><span class="classe on">A</span><span class="classe on">B</span><span class="classe">C</span></div></td>
+            <td class="uso">Derramamentos e tanques de líquidos inflamáveis</td>
+          </tr>
+          <tr>
+            <td class="codigo">FM-200 / Novec 1230</td>
+            <td><div class="classes"><span class="classe on">A</span><span class="classe on">B</span><span class="classe on">C</span></div></td>
+            <td class="uso">Salas de servidores, CPD e acervos sensíveis</td>
+          </tr>
+          <tr>
+            <td class="codigo">Inergen</td>
+            <td><div class="classes"><span class="classe on">A</span><span class="classe on">B</span><span class="classe on">C</span></div></td>
+            <td class="uso">Ambientes ocupados que exigem agente sem resíduo</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="legenda revelar"><span>A — sólidos</span><span>B — líquidos inflamáveis</span><span>C — equipamentos energizados</span></p>
+  </div>
+</section>
+
+<section class="bloco bloco-claro" id="produtos">
+  <div class="env">
+    <p class="rotulo revelar">Linha de fornecimento</p>
+    <h2 class="titulo revelar risco">Produtos e sistemas</h2>
+    <p class="intro revelar" style="margin-top:34px">Fornecemos equipamentos e insumos para proteção contra incêndio, incluindo aplicações industriais específicas.</p>
+
+    <div class="listas">
+      <div class="revelar">
+        <h3>Supressão por água</h3>
+        <ul>
+          <li>Sprinklers</li>
+          <li>Water spray</li>
+          <li>Water mist</li>
+          <li>Hidrantes e mangueiras</li>
+        </ul>
+      </div>
+      <div class="revelar">
+        <h3>Agentes limpos e gases</h3>
+        <ul>
+          <li>FM-200</li>
+          <li>Novec 1230</li>
+          <li>Inergen</li>
+          <li>CO₂</li>
+        </ul>
+      </div>
+      <div class="revelar">
+        <h3>Pós e espumas</h3>
+        <ul>
+          <li>Pós especiais BC e ABC</li>
+          <li>Pós para equipamentos off road</li>
+          <li>LGE e LVS</li>
+          <li>Sinalização de segurança</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="rotulo revelar" style="margin-top:60px">Marcas que trabalhamos</p>
+    <div class="marcas revelar">
+      <span>Protectowire</span><span>Notifier</span><span>Vesda</span><span>Simplex</span><span>Fire Less</span>
+    </div>
+    <div class="destaque-marca revelar">
+      <strong>Distribuidor autorizado Protectowire.</strong> Representamos a linha de cabos sensores lineares da norte-americana The Protectowire Co. Inc., aplicada onde a detecção precisa acompanhar toda a extensão de um equipamento ou de uma estrutura. Nossos demais fornecedores são fabricantes reconhecidos nos mercados nacional e internacional, com as certificações exigidas para os equipamentos que produzem.
+    </div>
+  </div>
+</section>
+
+<section class="bloco bloco-escuro" id="credenciais">
+  <div class="env">
+    <p class="rotulo revelar">Onde estamos registrados</p>
+    <h2 class="titulo revelar risco">Credenciais</h2>
+    <p class="intro revelar" style="margin-top:34px">Proteção contra incêndio é atividade regulada. Estes são os registros e vínculos técnicos que sustentam nosso trabalho.</p>
+
+    <div class="credenciais">
+      <article class="revelar">
+        <h3>Corpo de Bombeiros Militar de MG</h3>
+        <p>Empresa cadastrada junto ao CBMMG, órgão que regula e fiscaliza a segurança contra incêndio no estado.</p>
+      </article>
+      <article class="revelar">
+        <h3>CB-24</h3>
+        <p>Participamos do Comitê Brasileiro de Segurança Contra Incêndio, que elabora as normas técnicas do setor no país.</p>
+      </article>
+      <article class="revelar">
+        <h3>Protectowire</h3>
+        <p>Distribuidores autorizados no Brasil da The Protectowire Co. Inc., fabricante norte-americana de cabos sensores lineares.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="bloco" id="empresa">
+  <div class="env sobre">
+    <div class="revelar">
+      <p class="rotulo">A empresa</p>
+      <p class="lema">Entender cada necessidade e expectativa. <span>Esse é o nosso compromisso.</span></p>
+    </div>
+    <div class="sobre-texto revelar">
+      <p>Em atividade desde 2003, a Fire Combat oferece soluções práticas para combate a incêndio, segurança patrimonial e emergências ambientais em Belo Horizonte e região.</p>
+      <p>Trabalhamos com atendimento direto e personalizado: quem especifica o sistema é quem acompanha a instalação e responde pela manutenção. Isso encurta o caminho entre um problema identificado em campo e a decisão técnica que resolve.</p>
+      <p>Nosso trabalho não termina na entrega. Sistema de incêndio é equipamento que passa anos sem ser acionado e precisa funcionar no primeiro segundo em que for exigido, e é a manutenção que garante isso.</p>
+    </div>
+  </div>
+</section>
+
+<section class="bloco bloco-escuro" id="contato">
+  <div class="env">
+    <p class="rotulo revelar">Fale conosco</p>
+    <h2 class="titulo revelar risco">Solicite uma cotação</h2>
+    <p class="intro revelar" style="margin-top:34px">Descreva o que você precisa e retornamos com a orientação técnica e o orçamento.</p>
+
+    <div class="contato">
+      <form id="form-cotacao" class="revelar">
+        <div class="campo">
+          <label for="nome">Nome</label>
+          <input type="text" id="nome" name="nome" required placeholder="Seu nome">
+        </div>
+        <div class="campo">
+          <label for="empresa">Empresa</label>
+          <input type="text" id="empresa" name="empresa" placeholder="Nome da empresa">
+        </div>
+        <div class="campo">
+          <label for="telefone">Telefone</label>
+          <input type="tel" id="telefone" name="telefone" required placeholder="(31) 90000-0000">
+        </div>
+        <div class="campo">
+          <label for="assunto">Assunto</label>
+          <select id="assunto" name="assunto">
+            <option>Detecção e alarme</option>
+            <option>Sistema fixo de supressão</option>
+            <option>Inspeção e manutenção</option>
+            <option>Recarga de extintores</option>
+            <option>Ensaio hidrostático</option>
+            <option>Outro assunto</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="mensagem">Mensagem</label>
+          <textarea id="mensagem" name="mensagem" placeholder="Conte o que você precisa: tipo de ambiente, área aproximada, prazo."></textarea>
+        </div>
+        <div class="acoes">
+          <button type="submit" class="botao botao-cheio">Enviar pelo WhatsApp</button>
+          <a class="botao botao-vazio" id="link-email" href="mailto:firecombat@firecombat.com.br">Enviar por e-mail</a>
+        </div>
+      </form>
+
+      <dl class="dados revelar">
+        <dt>WhatsApp</dt>
+        <dd><a href="https://wa.me/5531999411577" target="_blank" rel="noopener">(31) 99941-1577</a></dd>
+        <dt>Telefone fixo</dt>
+        <dd><a href="tel:+553133868969">(31) 3386-8969</a></dd>
+        <dt>E-mail</dt>
+        <dd><a href="mailto:firecombat@firecombat.com.br">firecombat@firecombat.com.br</a></dd>
+        <dt>Escritório e oficina</dt>
+        <dd>Rua Valença, 201 — Carlos Prates<br>Belo Horizonte / MG — CEP 30.710-400</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="rodape">
+  <div class="env rodape-int">
+    <img class="logo-escuro" src="logo.png" alt="Fire Combat">
+    <img class="logo-claro" src="logo-escuro.png" alt="Fire Combat">
+    <p>Fire Combat Produtos Contra Incêndio Ltda<br>Belo Horizonte / MG — em atividade desde 2003</p>
+    <p><a href="https://wa.me/5531999411577" target="_blank" rel="noopener">(31) 99941-1577</a><br><a href="mailto:firecombat@firecombat.com.br">firecombat@firecombat.com.br</a></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var btn=document.querySelector('.abrir-menu'),menu=document.getElementById('menu-principal');
+  btn.addEventListener('click',function(){
+    var aberto=menu.classList.toggle('aberto');
+    btn.setAttribute('aria-expanded',aberto);
+  });
+  menu.addEventListener('click',function(e){
+    if(e.target.tagName==='A'){menu.classList.remove('aberto');btn.setAttribute('aria-expanded','false');}
+  });
+
+  var topo=document.querySelector('.topo');
+  window.addEventListener('scroll',function(){
+    topo.classList.toggle('rolado', window.scrollY>10);
+  },{passive:true});
+
+  var itens=document.querySelectorAll('.revelar,.risco');
+  var reduzir=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if(reduzir || !('IntersectionObserver' in window)){
+    itens.forEach(function(el){el.classList.add('visivel');});
+  }else{
+    var atraso=function(el){
+      var g=el.parentElement;
+      var ir=g?Array.prototype.filter.call(g.children,function(c){return c.classList.contains('revelar');}):[];
+      var i=ir.indexOf(el);
+      return (i>0?Math.min(i,5)*90:0)+'ms';
+    };
+    var obs=new IntersectionObserver(function(ent){
+      ent.forEach(function(e){
+        var alvo=e.target;
+        if(e.isIntersecting){
+          alvo.style.transitionDelay=atraso(alvo);
+          alvo.classList.add('visivel');
+        }else{
+          alvo.style.transitionDelay='0ms';
+          alvo.classList.remove('visivel');
+        }
+      });
+    },{threshold:.1,rootMargin:'-40px 0px -80px 0px'});
+    itens.forEach(function(el){obs.observe(el);});
+    window.addEventListener('beforeprint',function(){
+      itens.forEach(function(el){el.classList.add('visivel');el.style.transitionDelay='0ms';});
+    });
+  }
+
+  function montarTexto(){
+    var v=function(id){return (document.getElementById(id).value||'').trim();};
+    var l=['*Solicitacao de cotacao - site Fire Combat*',''];
+    l.push('Nome: '+(v('nome')||'-'));
+    if(v('empresa')) l.push('Empresa: '+v('empresa'));
+    l.push('Telefone: '+(v('telefone')||'-'));
+    l.push('Assunto: '+document.getElementById('assunto').value);
+    if(v('mensagem')) l.push('','Mensagem: '+v('mensagem'));
+    return l.join('\n');
+  }
+
+  document.getElementById('form-cotacao').addEventListener('submit',function(e){
+    e.preventDefault();
+    window.open('https://wa.me/5531999411577?text='+encodeURIComponent(montarTexto()),'_blank','noopener');
+  });
+
+  document.getElementById('link-email').addEventListener('click',function(e){
+    e.preventDefault();
+    var corpo=montarTexto().replace(/\*/g,'');
+    window.location.href='mailto:firecombat@firecombat.com.br?subject='+encodeURIComponent('Solicitacao de cotacao - site')+'&body='+encodeURIComponent(corpo);
+  });
+})();
+</script>
+</body>
+</html>
